@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Group Portal</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --nav:#1e3a8a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    /* ---- Login Styles ---- */
+    #login-section{
+      width:100%;
+      max-width:900px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:32px;
+      align-items:center;
+      justify-content:center;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:28px;
+      box-shadow:0 6px 20px rgba(30,41,59,0.06);
+    }
+    h1{margin:0 0 10px;font-size:22px;}
+    label{display:block;margin-bottom:6px;font-size:14px;color:#111827}
+    .input{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6e9ef;
+      font-size:14px;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:8px;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .ghost{
+      background:transparent;
+      border:1px solid #e6e9ef;
+      color:var(--muted);
+    }
+    .error{color:#dc2626;font-size:13px;margin-top:8px}
+    .muted{color:var(--muted);font-size:13px}
+    .row{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:10px}
+    /* ---- Dashboard Styles ---- */
+    #dashboard-section{display:none;min-height:100vh;width:100%;}
+    .layout{display:flex;min-height:100vh;}
+    nav{
+      width:220px;
+      background:var(--nav);
+      color:#fff;
+      padding:20px 10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    nav h3{text-align:center;margin-bottom:10px;}
+    nav a{
+      color:#cbd5e1;
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:8px;
+      display:block;
+      transition:background 0.2s;
+    }
+    nav a:hover, nav a.active{background:#3b82f6;color:#fff;}
+    header{
+      background:var(--accent);
+      color:#fff;
+      padding:16px;
+      text-align:center;
+      font-size:20px;
+      font-weight:600;
+    }
+    main{
+      flex:1;
+      padding:24px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+      background:var(--bg);
+    }
+    .dash-card{
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 6px 12px rgba(0,0,0,0.05);
+      padding:20px;
+    }
+    h2{font-size:18px;margin:0 0 12px;}
+    .upload-form{display:flex;flex-direction:column;gap:10px;}
+    input[type=file],input[type=text],textarea{
+      padding:8px 10px;
+      border:1px solid #d1d5db;
+      border-radius:8px;
+      font-size:14px;
+    }
+    button{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:10px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      transition:opacity 0.2s;
+    }
+    button:hover{opacity:0.9;}
+    .messages{
+      max-height:200px;
+      overflow-y:auto;
+      border:1px solid #e5e7eb;
+      padding:10px;
+      border-radius:8px;
+      background:#f9fafb;
+    }
+    .msg{
+      background:#e0f2fe;
+      border-radius:8px;
+      padding:6px 8px;
+      margin-bottom:8px;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SECTION -->
+  <section id="login-section">
+    <div class="card" style="max-width:400px;width:100%;">
+      <h1>Welcome Back</h1>
+      <p class="muted">Login to access notes, videos, and exams</p>
+      <form id="loginForm" novalidate>
+        <label for="email">Email or Username</label>
+        <input id="email" class="input" type="text" placeholder="you@example.com" required />
+        <label for="password" style="margin-top:10px;">Password</label>
+        <div style="position:relative;">
+          <input id="password" class="input" type="password" placeholder="Your password" minlength="8" required />
+          <button type="button" id="togglePwd" style="position:absolute;right:8px;top:7px;background:none;border:none;cursor:pointer;color:var(--muted)">Show</button>
+        </div>
+        <div id="formError" class="error" style="display:none;"></div>
+        <div class="row">
+          <label class="muted"><input type="checkbox"/> Remember me</label>
+          <a href="#" class="muted">Forgot?</a>
+        </div>
+        <div class="row" style="margin-top:15px;">
+          <button type="submit" class="btn" style="width:100%;">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SECTION -->
+  <section id="dashboard-section">
+    <div class="layout">
+      <nav>
+        <h3>Dashboard</h3>
+        <a href="#books" class="active">Books</a>
+        <a href="#videos">Videos</a>
+        <a href="#events">Events</a>
+        <a href="#revision">Revision Papers</a>
+        <a href="#messages">Messages</a>
+        <a href="#" id="logoutBtn">Logout</a>
+      </nav>
+
+      <div style="flex:1;display:flex;flex-direction:column;">
+        <header>Welcome to Group Portal Dashboard</header>
+        <main>
+          <section id="books" class="dash-card">
+            <h2>Upload Books</h2>
+            <form class="upload-form">
+              <input type="text" placeholder="Book title" required>
+              <input type="file" accept="application/pdf" required>
+              <button type="submit">Upload Book</button>
+            </form>
+          </section>
+
+          <section id="videos" class="dash-card">
+            <h2>Upload Study Videos</h2>
+            <form class="upload-form">
+              <input type="text" placeholder="Video title" required>
+              <input type="file" accept="video/*" required>
+              <button type="submit">Upload Video</button>
+            </form>
+          </section>
+
+          <section id="events" class="dash-card">
+            <h2>Post Upcoming Events</h2>
+            <form class="upload-form">
+              <input type="text" placeholder="Event name" required>
+              <textarea placeholder="Event details" rows="3"></textarea>
+              <button type="submit">Post Event</button>
+            </form>
+          </section>
+
+          <section id="revision" class="dash-card">
+            <h2>Upload Revision Papers</h2>
+            <form class="upload-form">
+              <input type="text" placeholder="Paper title" required>
+              <input type="file" accept="application/pdf" required>
+              <button type="submit">Upload Paper</button>
+            </form>
+          </section>
+
+          <section id="messages" class="dash-card">
+            <h2>Group Messages</h2>
+            <div class="messages" id="messagesBox"></div>
+            <form class="upload-form" id="messageForm">
+              <input type="text" id="msgInput" placeholder="Type your message..." required>
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ===== LOGIN LOGIC =====
+    const loginForm = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const pwd = document.getElementById('password');
+    const toggle = document.getElementById('togglePwd');
+    const err = document.getElementById('formError');
+    const loginSec = document.getElementById('login-section');
+    const dashSec = document.getElementById('dashboard-section');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    toggle.addEventListener('click',()=>{
+      if(pwd.type==='password'){pwd.type='text';toggle.textContent='Hide';}
+      else{pwd.type='password';toggle.textContent='Show';}
+    });
+
+    loginForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      err.style.display='none';
+      const valEmail=email.value.trim();
+      const valPwd=pwd.value.trim();
+      if(!valEmail){err.textContent='Enter your email';err.style.display='block';return;}
+      if(valPwd.length<8){err.textContent='Password must be at least 8 characters';err.style.display='block';return;}
+      // demo: accept any non-empty login
+      loginSec.style.display='none';
+      dashSec.style.display='block';
+    });
+
+    logoutBtn.addEventListener('click',(e)=>{
+      e.preventDefault();
+      dashSec.style.display='none';
+      loginSec.style.display='flex';
+      email.value='';
+      pwd.value='';
+    });
+
+    // ===== MESSAGES =====
+    const form=document.getElementById('messageForm');
+    const box=document.getElementById('messagesBox');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const input=document.getElementById('msgInput');
+      if(!input.value.trim())return;
+      const div=document.createElement('div');
+      div.className='msg';
+      div.textContent=input.value;
+      box.appendChild(div);
+      input.value='';
+      box.scrollTop=box.scrollHeight;
+    });
+  </script>
+</body>
+</html>
